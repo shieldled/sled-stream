@@ -28,7 +28,7 @@ PATTERNS = {
 }
 
 
-_URL_PASSWORD = re.compile(r"(://[^/\s:@]*:)[^/\s@]+@")
+_URL_PASSWORD = re.compile(r"(://[^/\s:@]*:)[^/\s?#]*@")
 
 
 def redact(text):

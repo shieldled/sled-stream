@@ -57,5 +57,7 @@ def test_redact_hides_url_passwords():
     assert redact("rtsp://admin:s3cret@10.0.0.9:554/live") == "rtsp://admin:***@10.0.0.9:554/live"
     assert redact("Error opening http://u:p@cam/x and rtsp://v:q@cam/y") == \
         "Error opening http://u:***@cam/x and rtsp://v:***@cam/y"
+    assert redact("rtsp://admin:p@ss@cam/live") == "rtsp://admin:***@cam/live"
+    assert redact("rtsp://admin:a:b@cam:554/x") == "rtsp://admin:***@cam:554/x"
     for s in ("rtsp://cam.local/live", "http://user@cam/x", "cam:0", "test:bars", "clip.mp4"):
         assert redact(s) == s
