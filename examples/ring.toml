@@ -1,0 +1,14 @@
+# A 60-LED ring on output 0, placed from a CSV file of LED positions.
+[canvas]
+width = 33
+height = 33
+fit = "cover"
+
+[device]
+psk_file = "psk.hex"
+
+[[segment]]
+name = "ring"
+type = "points"
+output = 0
+file = "ring.csv"

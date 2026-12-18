@@ -1,0 +1,33 @@
+# Copyright (c) 2025-2026 BlackShield LDA
+# SPDX-License-Identifier: Apache-2.0
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sledstream"
+version = "0.1.0"
+description = "Stream video to a ShieldLED device over ShieldNet, with LED mapping"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "BlackShield LDA"}]
+requires-python = ">=3.10"
+dependencies = [
+    "pyshieldnet>=1.0",
+    "numpy>=1.24",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+sled-stream = "sledstream.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["sledstream"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

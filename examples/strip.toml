@@ -1,0 +1,16 @@
+# Tutorial step 2: one 60-LED strip on output 0, showing a 60 x 1 slice of the video.
+[canvas]
+width = 60
+height = 1
+fit = "stretch"
+
+[device]
+psk_file = "psk.hex"
+
+[[segment]]
+name = "strip"
+type = "line"
+output = 0
+count = 60
+from = [0, 0]
+to = [59, 0]

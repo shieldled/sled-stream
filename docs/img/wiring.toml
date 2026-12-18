@@ -1,0 +1,40 @@
+# Source of docs/img/wiring.svg: four ways a 4 x 4 panel can be wired.
+[canvas]
+width = 22
+height = 4
+
+[[segment]]
+name = "rows"
+type = "matrix"
+output = 0
+width = 4
+height = 4
+
+[[segment]]
+name = "rows, serpentine"
+type = "matrix"
+output = 1
+x = 6
+width = 4
+height = 4
+serpentine = true
+
+[[segment]]
+name = "columns, serpentine"
+type = "matrix"
+output = 2
+x = 12
+width = 4
+height = 4
+order = "columns"
+serpentine = true
+
+[[segment]]
+name = "rows, serpentine, from bottom-right"
+type = "matrix"
+output = 3
+x = 18
+width = 4
+height = 4
+origin = "bottom-right"
+serpentine = true

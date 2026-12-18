@@ -1,0 +1,65 @@
+# A 32 x 32 wall of four 16 x 16 panels on two outputs: the top pair chained on
+# output 0, the bottom pair on output 1. Each output carries 512 LEDs, so set the
+# device to at least 512 LEDs per output.
+[canvas]
+width = 32
+height = 32
+fit = "cover"
+
+[stream]
+fps = 30
+
+[color]
+gamma = 2.2
+brightness = 0.6
+
+[device]
+psk_file = "psk.hex"
+
+[[segment]]
+name = "A"
+type = "matrix"
+output = 0
+start = 0
+x = 0
+y = 0
+width = 16
+height = 16
+order = "columns"
+serpentine = true
+
+[[segment]]
+name = "B"
+type = "matrix"
+output = 0
+start = 256
+x = 16
+y = 0
+width = 16
+height = 16
+order = "columns"
+serpentine = true
+
+[[segment]]
+name = "C"
+type = "matrix"
+output = 1
+start = 0
+x = 0
+y = 16
+width = 16
+height = 16
+order = "columns"
+serpentine = true
+
+[[segment]]
+name = "D"
+type = "matrix"
+output = 1
+start = 256
+x = 16
+y = 16
+width = 16
+height = 16
+order = "columns"
+serpentine = true

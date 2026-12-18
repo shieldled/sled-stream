@@ -1,0 +1,20 @@
+# A 241-LED WS2812B ring disc (1+8+12+16+24+32+40+48+60) chained on output 0, data in
+# at the 60-LED ring, every ring clockwise from 12 o'clock. ring241.csv is written by
+# `python ring241.py --write-csv ring241.csv`; ring241.py takes other wirings as flags.
+[canvas]
+width = 33
+height = 33
+fit = "cover"
+
+[color]
+brightness = 0.5         # 241 LEDs at full white draw about 14 A at 5 V
+
+[device]
+# address = "192.0.2.10"     # your device's IPv4 address; without it, any device mDNS finds
+psk_file = "psk.hex"
+
+[[segment]]
+name = "ring241"
+type = "points"
+output = 0
+file = "ring241.csv"

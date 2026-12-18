@@ -1,0 +1,33 @@
+# Tutorial step 4: two 16 x 16 panels side by side, chained on output 0: the data
+# leaves the left panel's last LED and enters the right panel's first.
+#
+# Mounted this way, each panel's strip runs down and up its columns (serpentine) from
+# the top-left corner, so the left panel ends at its top-right corner, right next to
+# where the right panel starts: a short cable between them.
+[canvas]
+width = 32
+height = 16
+
+[device]
+psk_file = "psk.hex"
+
+[[segment]]
+name = "left"
+type = "matrix"
+output = 0
+start = 0
+width = 16
+height = 16
+order = "columns"
+serpentine = true
+
+[[segment]]
+name = "right"
+type = "matrix"
+output = 0
+start = 256          # after the left panel's 16 x 16 = 256 LEDs
+x = 16
+width = 16
+height = 16
+order = "columns"
+serpentine = true

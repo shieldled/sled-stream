@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.egg-info/
+*.png
+!docs/img/*.png
+build/
+dist/
+.pytest_cache/
+/mapping.svg
+/examples/ring241/demo.mp4
+psk.hex

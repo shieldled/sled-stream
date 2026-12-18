@@ -1,0 +1,53 @@
+# Four 1000-LED strips hung side by side as vertical columns: the video is scaled to
+# 4 x 250 and each strip runs from the bottom to the top of its column. On RGB strips
+# the white channel is unused; on RGBW strips white = "min" moves the grey part of
+# each colour to the W LED.
+[canvas]
+width = 4
+height = 250
+fit = "stretch"
+
+[stream]
+fps = 30
+
+[color]
+gamma = 2.2
+brightness = 0.5
+white = "min"
+
+[device]
+address = "192.168.1.50"                           # skips mDNS discovery
+instance = "3f9a1c2e-7b40-8d15-a6e2-24ec4a1b2c3d"   # the device_id comes from it
+psk_file = "psk.hex"
+
+[[segment]]
+name = "strip 0"
+type = "line"
+output = 0
+count = 1000
+from = [0, 249]
+to = [0, 0]
+
+[[segment]]
+name = "strip 1"
+type = "line"
+output = 1
+count = 1000
+from = [1, 249]
+to = [1, 0]
+
+[[segment]]
+name = "strip 2"
+type = "line"
+output = 2
+count = 1000
+from = [2, 249]
+to = [2, 0]
+
+[[segment]]
+name = "strip 3"
+type = "line"
+output = 3
+count = 1000
+from = [3, 249]
+to = [3, 0]

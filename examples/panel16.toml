@@ -1,0 +1,18 @@
+# Tutorial step 3: one 16 x 16 panel on output 0. Its first LED is in the top-left
+# corner and the rows zig-zag (serpentine), the common wiring of such panels.
+[canvas]
+width = 16
+height = 16
+
+[device]
+psk_file = "psk.hex"
+
+[[segment]]
+name = "panel"
+type = "matrix"
+output = 0
+width = 16
+height = 16
+origin = "top-left"
+order = "rows"
+serpentine = true
