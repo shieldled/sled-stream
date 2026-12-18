@@ -8,7 +8,7 @@ import pytest
 from sledstream.color import FrameBuilder, gamma_lut
 from sledstream.config import Color, Segment
 from sledstream.mapping import compile_mapping
-from sledstream.source import FfmpegSource, grab_frame, input_args
+from sledstream.source import FfmpegSource, grab_frame, input_args, redact
 
 needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="no ffmpeg")
 
@@ -51,3 +51,11 @@ def test_grab_and_stream_solid_colour():
 @pytest.mark.parametrize("fit", ["cover", "contain", "stretch"])
 def test_fit_modes_give_canvas_size(fit):
     assert grab_frame("test:testsrc", 16, 9, fit).shape == (9, 16, 3)
+
+
+def test_redact_hides_url_passwords():
+    assert redact("rtsp://admin:s3cret@10.0.0.9:554/live") == "rtsp://admin:***@10.0.0.9:554/live"
+    assert redact("Error opening http://u:p@cam/x and rtsp://v:q@cam/y") == \
+        "Error opening http://u:***@cam/x and rtsp://v:***@cam/y"
+    for s in ("rtsp://cam.local/live", "http://user@cam/x", "cam:0", "test:bars", "clip.mp4"):
+        assert redact(s) == s

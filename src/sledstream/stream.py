@@ -11,7 +11,7 @@ from pyshieldnet.errors import EAdmission, EIO, ESessionDead, SncError
 from .color import FrameBuilder
 from .config import Config
 from .mapping import compile_mapping
-from .source import FfmpegSource
+from .source import FfmpegSource, redact
 
 PIXEL_MODE = 1
 
@@ -85,7 +85,7 @@ class Streamer:
         src = FfmpegSource(self.source, c.width, c.height, c.fit, self.fps, self.loop,
                            self.realtime)
         n_map = len(self.mapping.index)
-        self.log(f"streaming {self.source} -> {self.info.strips} x {self.info.leds} LEDs "
+        self.log(f"streaming {redact(self.source)} -> {self.info.strips} x {self.info.leds} LEDs "
                  f"({n_map} mapped, {'RGBW' if self.info.bpp == 4 else 'RGB'}), canvas "
                  f"{c.width} x {c.height}, {self.fps:g} fps")
         t0 = last = time.monotonic()

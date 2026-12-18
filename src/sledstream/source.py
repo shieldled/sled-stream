@@ -11,6 +11,7 @@ Source strings:
 """
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 import threading
@@ -25,6 +26,14 @@ PATTERNS = {
     "life": "life=mold=10:ratio=0.5:death_color=#000000:life_color=#ff8000",
     "rgb": "rgbtestsrc",
 }
+
+
+_URL_PASSWORD = re.compile(r"(://[^/\s:@]*:)[^/\s@]+@")
+
+
+def redact(text):
+    """`text` with the password of any URL in it (scheme://user:password@host) as ***."""
+    return _URL_PASSWORD.sub(r"\1***@", text)
 
 
 class SourceError(RuntimeError):
@@ -157,7 +166,7 @@ class FfmpegSource:
         if self._proc is None or self._proc.poll() is None:
             return ""
         err = self._proc.stderr.read().decode(errors="replace").strip()
-        return err if self._proc.returncode else ""
+        return redact(err) if self._proc.returncode else ""
 
     def stop(self):
         if self._proc and self._proc.poll() is None:
@@ -183,6 +192,6 @@ def grab_frame(source, width, height, fit="cover"):
     cmd = [c for c in cmd if c != "-re"]
     r = subprocess.run(cmd, capture_output=True, timeout=30)
     if r.returncode != 0 or len(r.stdout) < width * height * 3:
-        raise SourceError(f"ffmpeg could not read {source!r}: "
-                          f"{r.stderr.decode(errors='replace').strip() or 'no frame'}")
+        raise SourceError(f"ffmpeg could not read {redact(source)!r}: "
+                          f"{redact(r.stderr.decode(errors='replace').strip()) or 'no frame'}")
     return np.frombuffer(r.stdout[:width * height * 3], dtype=np.uint8).reshape(height, width, 3)
